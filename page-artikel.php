@@ -1,0 +1,6 @@
+<?php
+/* Template Name: Artikel Fresh Consultant */
+get_header();
+?>
+<main><section class="fc-page-hero"><div class="fc-container"><div class="fc-breadcrumbs"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Beranda</a> / Artikel</div><span class="fc-eyebrow">Wawasan dan informasi</span><h1 class="fc-title">Artikel Fresh Consultant</h1><p class="fc-lead">Informasi seputar pelatihan, kompetensi kerja, dan keselamatan di tempat kerja.</p></div></section><section class="fc-section"><div class="fc-container"><div class="fc-cards"><?php $articles = new WP_Query( array( 'post_type' => 'post', 'posts_per_page' => 9, 'post_status' => 'publish' ) ); if ( $articles->have_posts() ) : while ( $articles->have_posts() ) : $articles->the_post(); ?><article class="fc-feature fc-reveal"><span class="fc-eyebrow"><?php echo esc_html( get_the_date() ); ?></span><h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2><p><?php echo esc_html( get_the_excerpt() ); ?></p><a href="<?php the_permalink(); ?>">Baca selengkapnya →</a></article><?php endwhile; wp_reset_postdata(); else : ?><div class="fc-empty">Artikel baru akan tampil di sini. Hubungi kami jika Anda memerlukan informasi tentang program pelatihan.</div><?php endif; ?></div></div></section></main>
+<?php get_footer(); ?>

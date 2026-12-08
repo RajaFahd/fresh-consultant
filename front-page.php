@@ -1,0 +1,40 @@
+<?php get_header(); ?>
+<main>
+	<section class="fc-hero">
+		<div class="fc-container fc-hero__content"><div class="fc-hero__copy">
+			<span class="fc-eyebrow" style="color:#a9c5ff">Program Pelatihan</span>
+			<h1>Kembangkan Kompetensi, Siapkan Diri untuk Tantangan Profesional</h1>
+			<p>Pelatihan dan sertifikasi K3 yang dirancang untuk membantu tenaga kerja Indonesia bekerja dengan aman, percaya diri, dan kompeten.</p>
+			<div class="fc-hero__actions"><a class="fc-button" href="#katalog">Jelajahi Pelatihan <span aria-hidden="true">→</span></a><a class="fc-button fc-button--light" href="<?php echo esc_url( home_url( '/kontak/' ) ); ?>">Konsultasi Gratis</a></div>
+			<div class="fc-hero__stats"><div class="fc-hero__stat"><strong>10+ tahun</strong>pengalaman pelatihan</div><div class="fc-hero__stat"><strong>Berizin</strong>dan tersertifikasi</div><div class="fc-hero__stat"><strong>Nasional</strong>jangkauan layanan</div></div>
+		</div></div>
+	</section>
+	<section class="fc-container fc-searchbar" aria-label="Pencarian pelatihan">
+		<div class="fc-searchbar__box"><div class="fc-searchbar__row"><label class="screen-reader-text" for="fc-course-search">Cari pelatihan atau kompetensi</label><input class="fc-input" id="fc-course-search" type="search" placeholder="Cari pelatihan atau kompetensi…"><button class="fc-button" type="button" data-filter-submit><span aria-hidden="true">⌕</span> Cari Pelatihan</button></div>
+			<div class="fc-filters"><label class="screen-reader-text" for="fc-filter-type">Jenis</label><select class="fc-select" id="fc-filter-type"><option value="">Semua sertifikasi</option><option value="sertifikasi">Sertifikasi</option><option value="non sertifikasi">Non Sertifikasi</option></select><label class="screen-reader-text" for="fc-filter-mode">Metode</label><select class="fc-select" id="fc-filter-mode"><option value="">Semua metode</option><option value="online">Online</option><option value="tatap muka">Tatap muka</option></select><label class="screen-reader-text" for="fc-filter-city">Lokasi</label><select class="fc-select" id="fc-filter-city"><option value="">Semua lokasi</option><option value="yogyakarta">Yogyakarta</option></select><label class="screen-reader-text" for="fc-filter-sort">Urutkan</label><select class="fc-select" id="fc-filter-sort"><option value="newest">Terbaru</option><option value="az">Nama A–Z</option></select></div></div>
+	</section>
+	<section class="fc-section" id="katalog"><div class="fc-container">
+		<div class="fc-section-heading"><div><span class="fc-eyebrow">Temukan program</span><h2 class="fc-title">Sertifikasi</h2><p class="fc-lead">Tingkatkan kompetensi dengan sertifikasi resmi dan pendampingan instruktur berpengalaman.</p></div><a class="fc-button" href="<?php echo esc_url( get_post_type_archive_link( 'fc_training' ) ); ?>">Lihat semua pelatihan →</a></div>
+		<div class="fc-cards" data-course-grid>
+			<?php $courses = new WP_Query( array( 'post_type' => 'fc_training', 'posts_per_page' => 6, 'post_status' => 'publish', 'tax_query' => array( array( 'taxonomy' => 'fc_training_type', 'field' => 'slug', 'terms' => array( 'non-sertifikasi' ), 'operator' => 'NOT IN' ) ) ) ); if ( $courses->have_posts() ) : while ( $courses->have_posts() ) : $courses->the_post(); get_template_part( 'template-parts/course-card' ); endwhile; wp_reset_postdata(); else : ?>
+				<?php
+				$sample_courses = array(
+					array( 'title' => 'Pembinaan dan Sertifikasi TKBT Tingkat 2', 'mode' => 'Tatap Muka', 'image' => 'photo-1504307651254-35680f356dfd' ),
+					array( 'title' => 'Pelatihan Ahli K3 Umum', 'mode' => 'Online', 'image' => 'photo-1581092160562-40aa08e78837' ),
+					array( 'title' => 'Bekerja Aman di Ketinggian', 'mode' => 'Tatap Muka', 'image' => 'photo-1504307651254-35680f356dfd' ),
+				);
+				foreach ( $sample_courses as $sample ) :
+					$signup = add_query_arg( 'pelatihan', $sample['title'], home_url( '/pendaftaran/' ) );
+				?>
+				<article class="fc-card fc-course-card fc-reveal" data-title="<?php echo esc_attr( strtolower( $sample['title'] ) ); ?>" data-mode="<?php echo esc_attr( strtolower( $sample['mode'] ) ); ?>" data-city="yogyakarta" data-type="sertifikasi"><a class="fc-card__image" href="<?php echo esc_url( $signup ); ?>"><img src="https://images.unsplash.com/<?php echo esc_attr( $sample['image'] ); ?>?auto=format&fit=crop&w=600&q=78" alt="Pelatihan keselamatan dan kompetensi kerja" loading="lazy"><span class="fc-card__badge"><?php echo esc_html( $sample['mode'] ); ?></span></a><div class="fc-card__body"><h3><a href="<?php echo esc_url( $signup ); ?>"><?php echo esc_html( $sample['title'] ); ?></a></h3><div class="fc-card__meta"><span>K3 &amp; Safety</span><span>Yogyakarta</span><span>▦ Hubungi kami untuk jadwal</span></div></div></article>
+				<?php endforeach; ?>
+			<?php endif; ?>
+		</div><div class="fc-no-results" data-no-results>Pelatihan tidak ditemukan. Coba ubah kata kunci atau filter.</div>
+	</div></section>
+	<section class="fc-section fc-section--soft"><div class="fc-container"><div class="fc-section-heading"><div><span class="fc-eyebrow">Pelatihan lainnya</span><h2 class="fc-title">Non Sertifikasi</h2><p class="fc-lead">Program praktis untuk mendukung budaya keselamatan dan peningkatan keterampilan di tempat kerja.</p></div></div><div class="fc-cards" data-course-grid>
+		<?php $non = new WP_Query( array( 'post_type' => 'fc_training', 'posts_per_page' => 3, 'post_status' => 'publish', 'tax_query' => array( array( 'taxonomy' => 'fc_training_type', 'field' => 'slug', 'terms' => array( 'non-sertifikasi' ) ) ) ) ); if ( $non->have_posts() ) : while ( $non->have_posts() ) : $non->the_post(); get_template_part( 'template-parts/course-card' ); endwhile; wp_reset_postdata(); else : $sample_non = array( 'Kesadaran K3 di Tempat Kerja', 'Pertolongan Pertama pada Kecelakaan', 'Tanggap Darurat dan Evakuasi' ); foreach ( $sample_non as $sample_title ) : $signup = add_query_arg( 'pelatihan', $sample_title, home_url( '/pendaftaran/' ) ); ?><article class="fc-card fc-course-card fc-reveal" data-title="<?php echo esc_attr( strtolower( $sample_title ) ); ?>" data-mode="tatap muka" data-city="yogyakarta" data-type="non sertifikasi"><a class="fc-card__image" href="<?php echo esc_url( $signup ); ?>"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600&q=78" alt="Pelatihan keselamatan" loading="lazy"><span class="fc-card__badge">Tatap Muka</span></a><div class="fc-card__body"><h3><a href="<?php echo esc_url( $signup ); ?>"><?php echo esc_html( $sample_title ); ?></a></h3><div class="fc-card__meta"><span>K3 &amp; Safety</span><span>Yogyakarta</span><span>▦ Hubungi kami untuk jadwal</span></div></div></article><?php endforeach; endif; ?>
+		</div></div></section>
+	<section class="fc-section"><div class="fc-container"><div class="fc-section-heading"><div><span class="fc-eyebrow">Mengapa Fresh Consultant</span><h2 class="fc-title">Belajar dengan percaya diri</h2></div></div><div class="fc-feature-grid"><article class="fc-feature fc-reveal"><span class="fc-feature__icon">✓</span><h3>Instruktur kompeten</h3><p>Belajar langsung dari praktisi berpengalaman yang memahami kondisi lapangan.</p></article><article class="fc-feature fc-reveal"><span class="fc-feature__icon">⌖</span><h3>Jadwal fleksibel</h3><p>Pilih program publik atau pelatihan in-house sesuai kebutuhan perusahaan.</p></article><article class="fc-feature fc-reveal"><span class="fc-feature__icon">✧</span><h3>Materi aplikatif</h3><p>Bangun keterampilan yang dapat langsung diterapkan untuk menjaga keselamatan kerja.</p></article></div></div></section>
+	<section class="fc-section fc-section--soft"><div class="fc-container" style="display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap"><div><span class="fc-eyebrow">Butuh rekomendasi?</span><h2 class="fc-title">Rencanakan pelatihan tim Anda</h2><p class="fc-lead">Ceritakan kebutuhan perusahaan, kami bantu memilih program yang tepat.</p></div><a class="fc-button" href="<?php echo esc_url( home_url( '/kontak/' ) ); ?>">Konsultasi sekarang →</a></div></section>
+</main>
+<?php get_footer(); ?>

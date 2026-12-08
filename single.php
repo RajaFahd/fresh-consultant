@@ -1,0 +1,3 @@
+<?php get_header(); ?>
+<main><section class="fc-page-hero"><div class="fc-container"><div class="fc-breadcrumbs"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Beranda</a> / <a href="<?php echo esc_url( home_url( '/artikel/' ) ); ?>">Artikel</a> / <?php the_title(); ?></div><span class="fc-eyebrow"><?php echo esc_html( get_the_date() ); ?></span><h1 class="fc-title"><?php the_title(); ?></h1></div></section><section class="fc-section"><div class="fc-container fc-detail-content" style="max-width:850px"><?php while ( have_posts() ) : the_post(); if ( has_post_thumbnail() ) : ?><div class="fc-detail-hero__image" style="margin-bottom:30px"><?php the_post_thumbnail( 'large' ); ?></div><?php endif; the_content(); endwhile; ?></div></section></main>
+<?php get_footer(); ?>
