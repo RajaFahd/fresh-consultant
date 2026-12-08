@@ -2,12 +2,6 @@
 
 Tema WordPress responsif untuk katalog pelatihan dan sertifikasi PT Fresh Galang Mandiri. Tema mengikuti desain yang diberikan dan memakai fitur inti WordPress; tidak perlu plugin tambahan atau layanan AI agar situs berjalan.
 
-## Isi repositori GitHub
-
-Jadikan folder `fresh-consultant` sebagai root repositori. Push file dan folder di dalamnya, termasuk `style.css`, `functions.php`, template PHP, `assets/`, dan README ini.
-
-Jangan push keseluruhan instalasi WordPress, `wp-config.php`, kredensial, atau dump database. Database tetap dibutuhkan ketika situs dijalankan, tetapi bukan bagian dari repositori tema.
-
 ## Persyaratan
 
 - WordPress 6.0 atau lebih baru
@@ -39,6 +33,4 @@ Setelah aktivasi, tema membuat halaman **Tentang Kami**, **Pendaftaran**, **Kont
 
 ## Penggunaan AI
 
-AI digunakan sebagai alat bantu saat mengubah desain yang diberikan menjadi struktur tema, template halaman, gaya responsif, navigasi/katalog, interaksi formulir, dan dokumentasi. Isi contoh program dibuat agar alur demo dapat dicoba; jadwal ditulis sebagai “Hubungi kami untuk jadwal terbaru” supaya tidak menampilkan tanggal yang belum dikonfirmasi.
-
-AI hanya digunakan saat proses pembuatan kode. Tema tidak mengirim konten ke layanan AI dan tidak membutuhkan API atau plugin AI ketika situs berjalan. Sebelum penggunaan produksi, sesuaikan informasi program, persyaratan sertifikasi, logo, dan email penerima dengan data bisnis yang sudah dikonfirmasi.
+Saya menggunakan Agent AI Codex by Open AI, saya gunakan penuh dari awal development hingga akhir, baru saya push ke github. Jujur tidak ada campur tangan saya ke dalam kode, jadi semuanya full vibe coding
